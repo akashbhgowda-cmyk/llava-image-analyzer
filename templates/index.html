@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Image Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Medical Image Analyzer</h1>
+            <p>Professional diagnostic support tool</p>
+        </header>
+
+        <main class="medical-dashboard">
+            <!-- Left Panel: Image Visualization -->
+            <div class="image-panel glass-panel">
+                <h2>Diagnostic Imagery</h2>
+                <div class="upload-container">
+                    <form id="uploadForm" onsubmit="handleUpload(event)">
+                        <label for="image" class="file-drop-zone" id="dropZone">
+                            <div class="icon">🖼️</div>
+                            <span id="fileName">Select or drag medical scan</span>
+                            <div id="imagePreviewContainer" class="hidden">
+                                <img id="imagePreview" src="" alt="Medical Scan Preview">
+                            </div>
+                            <input type="file" id="image" name="image" accept="image/*" required
+                                onchange="handleFileSelect(this)">
+                        </label>
+                    </form>
+                </div>
+
+                <!-- Health Awareness Section -->
+                <div class="health-awareness">
+                    <h3>Did You Know?</h3>
+                    <div class="health-tip">
+                        <span class="tip-icon">❤️</span>
+                        <p>Regular cardiovascular screening can detect heart disease early, significantly improving
+                            long-term outcomes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Analysis & Interaction -->
+            <div class="analysis-panel">
+                <!-- Analysis Results (Top) -->
+                <div id="resultsElement" class="glass-panel results-section hidden">
+                    <h2>Radiological Findings</h2>
+
+                    <div class="result-card full-height">
+                        <h3>Detailed Analysis</h3>
+                        <div id="llamaResult" class="markdown-content"></div>
+                    </div>
+                </div>
+
+                <!-- Query Interface (Bottom) -->
+                <div class="glass-panel query-section">
+                    <h2>Clinical Context</h2>
+                    <div class="input-group">
+                        <textarea id="query" form="uploadForm" name="query"
+                            placeholder="Enter clinical finding or specific query..." required></textarea>
+                    </div>
+                    <button type="submit" form="uploadForm" id="analyzeBtn" class="cta-button">
+                        <span class="btn-text">Generate Analysis</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function handleFileSelect(input) {
+            const file = input.files[0];
+            if (file) {
+                // Update file name text
+                document.getElementById('fileName').textContent = file.name;
+
+                // Show preview
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const preview = document.getElementById('imagePreview');
+                    const container = document.getElementById('imagePreviewContainer');
+                    const icon = document.querySelector('.file-drop-zone .icon');
+
+                    preview.src = e.target.result;
+                    container.classList.remove('hidden');
+                    icon.style.display = 'none'; // Hide icon when image is shown
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function handleUpload(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const btn = document.getElementById('analyzeBtn');
+            const resultsDiv = document.getElementById('resultsElement');
+
+            // UI State: Loading
+            btn.classList.add('loading');
+            btn.disabled = true;
+            // Note: We do NOT hide the results immediately to allow reference to previous results if needed, 
+            // or we can clear them. Let's clear them to indicate new processing.
+            document.getElementById('llamaResult').innerHTML = '<span class="pulsing">Analyzing...</span>';
+
+            resultsDiv.classList.remove('hidden');
+
+            try {
+                const response = await fetch('/upload_and_query', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('llamaResult').innerText = data.llama || "No response produced.";
+
+                } else {
+                    alert('Error: ' + (data.detail || 'Unknown error occurred'));
+                    document.getElementById('llamaResult').innerText = "Analysis failed.";
+
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to connect to the server');
+            } finally {
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,252 @@
+:root {
+    --primary: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --secondary: #0ea5e9;
+    --accent: #f43f5e;
+    --background: #0f172a;
+    --surface: rgba(30, 41, 59, 0.8);
+    --surface-light: rgba(51, 65, 85, 0.5);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ✅ PAGE SCROLL ENABLED */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-y: auto;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.1), transparent 50%),
+        radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.1), transparent 50%);
+}
+
+/* Container */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* DASHBOARD — SCROLL SAFE */
+.medical-dashboard {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    gap: 2rem;
+    overflow-y: auto;
+}
+
+/* Glass Panels */
+.glass-panel {
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Titles */
+h2 {
+    font-size: 1.1rem;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+}
+
+/* ================= LEFT IMAGE PANEL ================= */
+
+.image-panel {
+    overflow-y: auto;
+    max-height: calc(100vh - 160px);
+}
+
+.image-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.image-panel::-webkit-scrollbar-thumb {
+    background: var(--surface-light);
+    border-radius: 4px;
+}
+
+.upload-container {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* Drop Zone */
+.file-drop-zone {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--border);
+    border-radius: 0.75rem;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 1rem;
+}
+
+/* IMAGE SCROLL FIX */
+#imagePreviewContainer {
+    width: 100%;
+    max-height: 450px;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0.5rem;
+}
+
+/* Image */
+#imagePreview {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    object-fit: contain;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+/* Health Awareness */
+.health-awareness {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.health-awareness h3 {
+    font-size: 1rem;
+    color: var(--secondary);
+    margin-bottom: 0.75rem;
+}
+
+.health-tip {
+    display: flex;
+    gap: 1rem;
+    background: rgba(14, 165, 233, 0.1);
+    border-left: 3px solid var(--secondary);
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+
+.health-tip p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ================= RIGHT PANEL ================= */
+
+.analysis-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow-y: auto;
+}
+
+.results-section {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.result-card {
+    background: var(--surface-light);
+    border-left: 3px solid var(--primary);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+}
+
+.markdown-content {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* Query */
+.query-section textarea {
+    width: 100%;
+    height: 80px;
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    padding: 1rem;
+    color: var(--text);
+    resize: none;
+}
+
+.cta-button {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+    border-radius: 0.5rem;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 900px) {
+    body {
+        overflow-y: auto;
+    }
+
+    .medical-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .image-panel {
+        max-height: none;
+    }
+}

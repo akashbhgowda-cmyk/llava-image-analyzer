@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pillow
+requests
+python-dotenv
+jinja2
+openai
